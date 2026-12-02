@@ -1281,10 +1281,12 @@ subroutine wrtncdf_unstructured(n, terr, sgh, sgh30, &
   !
   status = nf_def_dim (foutid, 'ncol', n, nid)
   if (status .ne. NF_NOERR) call handle_err(status)
-  status = nf_def_dim (foutid, 'nvar_dirOA', nvar_dirOA, nvar_dirOA_id)
-  if (status .ne. NF_NOERR) call handle_err(status)
-  status = nf_def_dim (foutid, 'nvar_dirOL', nvar_dirOL, nvar_dirOL_id)
-  if (status .ne. NF_NOERR) call handle_err(status)
+  if (calc_orographic_shape_params) then
+    status = nf_def_dim (foutid, 'nvar_dirOA', nvar_dirOA, nvar_dirOA_id)
+    if (status .ne. NF_NOERR) call handle_err(status)
+    status = nf_def_dim (foutid, 'nvar_dirOL', nvar_dirOL, nvar_dirOL_id)
+    if (status .ne. NF_NOERR) call handle_err(status)
+  end if
   !
   ! Create variable for output
   !
